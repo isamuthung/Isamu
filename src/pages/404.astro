@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" showAbout={true} showWritings={true}>
+  <main class="not-found reveal">
+    <p class="eyebrow">404</p>
+    <h1>This page isn’t here</h1>
+    <p>It may have moved in the redesign. Try About or Writings.</p>
+    <div class="actions">
+      <a href="/">About</a>
+      <a href="/writings/">Writings</a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 28rem;
+    padding: 3rem 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2.5rem;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .actions a {
+    color: var(--ink);
+  }
+</style>

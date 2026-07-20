@@ -1,0 +1,56 @@
+---
+interface ImageItem {
+  src: string;
+  alt?: string;
+  cls?: string;
+}
+
+interface Props {
+  images: ImageItem[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class="image-pair">
+  {
+    images.map((img) => (
+      <img
+        src={img.src}
+        alt={img.alt || ''}
+        class:list={[img.cls || 'img-tall']}
+        loading="lazy"
+      />
+    ))
+  }
+</div>
+
+<style>
+  .image-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+
+  .image-pair img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .image-pair :global(.img-tall) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .image-pair :global(.img-wide) {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (max-width: 640px) {
+    .image-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

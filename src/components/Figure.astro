@@ -1,0 +1,50 @@
+---
+interface Props {
+  src: string;
+  alt?: string;
+  caption?: string;
+  orientation?: 'horizontal' | 'vertical';
+}
+
+const { src, alt = '', caption = '', orientation = 'horizontal' } = Astro.props;
+---
+
+<figure class:list={['figure', orientation]}>
+  <img src={src} alt={alt || caption} loading="lazy" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 2.5rem 0;
+  }
+
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .figure.horizontal img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .figure.vertical {
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .figure.vertical img {
+    aspect-ratio: 3 / 4;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>

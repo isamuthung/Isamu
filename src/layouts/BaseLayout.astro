@@ -1,0 +1,76 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showAbout?: boolean;
+  showWritings?: boolean;
+  iconRight?: boolean;
+  hideHeader?: boolean;
+  bareShell?: boolean;
+}
+
+const {
+  title = 'Isamu Thung',
+  description = 'Isamu Thung — Spatial Intelligence Done Differently.',
+  showAbout = false,
+  showWritings = false,
+  iconRight = false,
+  hideHeader = false,
+  bareShell = false,
+} = Astro.props;
+const fullTitle = title === 'Isamu Thung' ? title : `${title} · Isamu Thung`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class:list={['shell', { 'shell-bare': bareShell }]}>
+      {
+        !hideHeader && (
+          <SiteHeader showAbout={showAbout} showWritings={showWritings} iconRight={iconRight} />
+        )
+      }
+      <slot />
+    </div>
+    <script>
+      const reveal = () => {
+        const nodes = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '0px 0px -4% 0px' },
+        );
+        nodes.forEach((n) => io.observe(n));
+      };
+      reveal();
+      document.addEventListener('astro:page-load', reveal);
+    </script>
+  </body>
+</html>

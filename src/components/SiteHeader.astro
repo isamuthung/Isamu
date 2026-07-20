@@ -1,0 +1,100 @@
+---
+interface Props {
+  showAbout?: boolean;
+  showWritings?: boolean;
+  /** Place the home icon on the right (startup page). */
+  iconRight?: boolean;
+}
+
+const { showAbout = false, showWritings = false, iconRight = false } = Astro.props;
+const showNav = showAbout || showWritings;
+---
+
+<header class:list={['site-header', { 'icon-right': iconRight }]}>
+  {
+    !iconRight && (
+      <a class="brand-icon" href="/" aria-label="Home — Isamu Thung">
+        <img src="/images/favicon.png" alt="" width="36" height="36" />
+      </a>
+    )
+  }
+  {
+    showNav && (
+      <nav class="nav" aria-label="Primary">
+        {showAbout && <a href="/">About</a>}
+        {showWritings && <a href="/writings/">Writings</a>}
+      </nav>
+    )
+  }
+  {
+    iconRight && (
+      <a class="brand-icon" href="/" aria-label="Home — Isamu Thung">
+        <img src="/images/favicon.png" alt="" width="36" height="36" />
+      </a>
+    )
+  }
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0 2.25rem;
+    animation: soft-blur 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-header.icon-right {
+    justify-content: flex-end;
+  }
+
+  .brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    overflow: hidden;
+    text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .brand-icon:hover {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+
+  .icon-right .nav {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .nav a {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .nav a:hover {
+    color: var(--ink);
+  }
+</style>
