@@ -2,11 +2,27 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+const pinned = [
+  'origin',
+  'epic',
+  'compassionatesystems',
+  'courage',
+  'deeperlearning',
+  'hakuba',
+  'hthm',
+  'stanford',
+  'summitprep',
+  'ucsd',
+  'commonapp',
+  'thesis-one',
+];
+
 const writings = (await getCollection('writings', ({ data }) => !data.draft)).sort((a, b) => {
-  const order = ['origin', 'project', 'essay', 'thesis'];
-  const ai = order.indexOf(a.data.type);
-  const bi = order.indexOf(b.data.type);
-  if (ai !== bi) return ai - bi;
+  const ai = pinned.indexOf(a.id);
+  const bi = pinned.indexOf(b.id);
+  const ra = ai === -1 ? pinned.length : ai;
+  const rb = bi === -1 ? pinned.length : bi;
+  if (ra !== rb) return ra - rb;
   return a.data.title.localeCompare(b.data.title);
 });
 ---
@@ -106,7 +122,10 @@ const writings = (await getCollection('writings', ({ data }) => !data.draft)).so
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.45s ease;
+    filter: grayscale(1);
+    transition:
+      transform 0.45s ease,
+      filter 0.45s ease;
   }
 
   .card:hover .card-media img {

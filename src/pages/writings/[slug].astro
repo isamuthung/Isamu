@@ -83,6 +83,11 @@ const { Content } = await render(entry);
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    filter: grayscale(1);
+  }
+
+  .prose :global(img) {
+    filter: grayscale(1);
   }
 
   .prose {
@@ -93,8 +98,17 @@ const { Content } = await render(entry);
     margin: 0 0 1.35rem;
   }
 
-  .prose :global(a) {
+  .prose :global(h2) {
+    margin: 2.4rem 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
     color: var(--ink);
+  }
+
+  .prose :global(a) {
+    color: var(--accent);
     text-underline-offset: 0.15em;
   }
 

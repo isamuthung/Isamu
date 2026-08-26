@@ -4,8 +4,11 @@ import ContactPopup from '../components/ContactPopup.astro';
 
 const visionItems = [
   {
-    question: 'What is my vision for my company?',
-    answer: '',
+    question: 'What is my vision for my product?',
+    answer: [
+      'I want to leverage digital systems to turn messy data into clear and repeatable processes—so people can make sense of the world around them and make better decisions that benefit the collective. That’s the purpose of this product: a geospatial platform that makes data more transparent, accessible, and useful.',
+      'I want this work to remain in the environmental policy space, with a focus on energy and water systems, and on the intersection between infrastructure, state agencies, and geospatial data.',
+    ],
   },
   {
     question: 'What is my vision for education?',
@@ -18,11 +21,14 @@ const visionItems = [
       'I aspire to live an unbounded life immersed in nature, surrounded by good-hearted people, and filled with world-class experiences, and eventually I seek to transform educational systems to allow for young people, everywhere to do the same.',
   },
 ];
+
+const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [answer] : []);
+
 ---
 
 <BaseLayout
   title="Isamu Thung"
-  description="Spatial Intelligence Done Differently — Isamu Thung."
+  description="Geospatial Intelligence Done Differently — Isamu Thung."
   hideHeader={true}
   bareShell={true}
 >
@@ -33,18 +39,21 @@ const visionItems = [
       </div>
 
       <div class="hero-copy" data-hero-copy>
-        <p class="eyebrow">About</p>
         <h1 class="tagline">
-          <span class="line">Spatial Intelligence</span>
+          <span class="line">Geospatial Intelligence</span>
           <span class="line accent-line">Done Differently</span>
         </h1>
         <p class="intro">
-          I’m building a spatial intelligence startup — tools that help people
-          understand and act in the physical world. Education shaped how I think;
-          founding is where I’m putting that into motion.
+          I’m building a geospatial platform—like ArcGIS Pro—but with a
+          modern design, intuitive features, and automated workflows. My
+          ambition is to create tools that help people understand the world and
+          data around them and in doing so compel them to make better decisions
+          that benefit the collective. Education shaped how I think; now at the
+          intersection of environmental policy, energy systems, and public
+          service is where I’m putting that into motion.
         </p>
         <div class="actions">
-          <a class="btn primary" href="/spatial/">Try it Out</a>
+          <a class="btn primary" href="/geospatial/">Try it Out</a>
           <a class="btn" href="/writings/">Read Writings</a>
           <ContactPopup />
         </div>
@@ -88,7 +97,11 @@ const visionItems = [
                   style={i === 0 ? undefined : 'grid-template-rows: 0fr'}
                 >
                   <div class="vision-panel-inner">
-                    {item.answer ? <p>{item.answer}</p> : <p class="vision-empty">Coming soon.</p>}
+                    {
+                      toParagraphs(item.answer).length
+                        ? toParagraphs(item.answer).map((paragraph) => <p>{paragraph}</p>)
+                        : <p class="vision-empty">Coming soon.</p>
+                    }
                   </div>
                 </div>
               </div>
@@ -240,7 +253,7 @@ const visionItems = [
   .hero-copy {
     position: relative;
     z-index: 2;
-    max-width: 42rem;
+    max-width: 54rem;
     padding-right: 0.5rem;
     opacity: 0;
     transform: translateY(28px);
@@ -270,7 +283,7 @@ const visionItems = [
   .tagline {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    font-size: clamp(2.4rem, 4.8vw, 4.4rem);
     font-weight: 400;
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -309,7 +322,7 @@ const visionItems = [
 
   .intro {
     margin: 1.6rem 0 0;
-    max-width: 34rem;
+    max-width: 40rem;
     font-size: clamp(1.05rem, 1.6vw, 1.18rem);
     line-height: 1.65;
     color: var(--text);

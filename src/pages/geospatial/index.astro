@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Video from '../../components/Video.astro';
+---
+
+<BaseLayout
+  title="Geospatial Platform"
+  description="Geospatial Platform — design, analysis, and export in one place."
+  iconRight={true}
+>
+  <main class="geospatial">
+    <header class="intro reveal">
+      <h1>Geospatial Platform</h1>
+      <p>
+        This is a geospatial platform built as a modern, browser-based take on
+        ArcGIS Pro—design tabs, export, and analysis live in one workspace
+        instead of jumping between tools. You can map, style, and write in the
+        same place, then export a finished storymap or shareable page without
+        rebuilding it elsewhere. Sources, layouts, and data stay connected, so
+        the work of making a map and the work of explaining it actually talk to
+        each other.
+      </p>
+      <p>
+        Check out this <a href="https://isamuthung.github.io/export_test_1/" target="_blank" rel="noreferrer">Storymap</a> of an analysis I did during my ten-week Environmental Policy Internship (EPIC) at the California State Water Board. I looked at which wastewater treatment plants in California could upgrade to combined heat and power systems—generating electricity from biogas that would otherwise be wasted—and built the whole piece in this platform.
+      </p>
+    </header>
+    <div class="demo-grid">
+      <div class="demo-slot reveal reveal-delay-1">
+        <Video youtubeId="YjfwtTcPNsc" caption="Demo 1" />
+      </div>
+      <div class="demo-slot reveal reveal-delay-2">
+        <Video youtubeId="gDW67h8gypM" caption="Demo 2" />
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .geospatial {
+    width: 100%;
+    max-width: none;
+    padding-top: 1.5rem;
+  }
+
+  .intro {
+    margin-bottom: 2.75rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .intro p {
+    margin: 1.35rem 0 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .intro a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .demo-slot :global(.video) {
+    margin: 0;
+    width: 100%;
+  }
+
+  .demo-slot :global(.video-frame) {
+    width: 100%;
+  }
+
+  @media (max-width: 800px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

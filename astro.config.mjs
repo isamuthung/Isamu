@@ -6,6 +6,9 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://isamuthung.com',
   integrations: [mdx()],
+  redirects: {
+    '/spatial': '/geospatial',
+  },
   devToolbar: {
     enabled: false,
   },
