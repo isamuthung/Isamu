@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Video from '../../components/Video.astro';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Projects Isamu Thung has built and worked on."
+  iconRight={true}
+>
+  <main class="projects">
+    <header class="intro reveal">
+      <h1>Projects</h1>
+      <p>Some of the things I’ve built and worked on.</p>
+    </header>
+
+    <section class="project reveal reveal-delay-1">
+      <p class="project-meta">Summer 2026</p>
+      <h2>Browser-Based Mapping Platform</h2>
+      <p>
+        A modern, browser-based take on ArcGIS Pro that I built as a side
+        project. Design tabs, export, and analysis lived in one workspace
+        instead of being spread across separate tools. You could map, style,
+        and write in the same place, then export a finished storymap or
+        shareable page without rebuilding it elsewhere. Sources, layouts, and
+        data stayed connected, so making a map and explaining it happened
+        together.
+      </p>
+      <p>
+        I used it for my final analysis during my ten-week Environmental Policy
+        Internship (EPIC) at the California State Water Board: which wastewater
+        treatment plants in California could upgrade to combined heat and power
+        systems, generating electricity from biogas that would otherwise be
+        wasted. See the <a href="https://isamuthung.github.io/wasteater-energy-nexus/" target="_blank" rel="noreferrer">Storymap</a>,
+        or read more about the summer in <a href="/writings/epic/">EPIC Fellowship</a>.
+      </p>
+      <div class="demo-grid">
+        <div class="demo-slot">
+          <Video youtubeId="YjfwtTcPNsc" caption="Demo 1" />
+        </div>
+        <div class="demo-slot">
+          <Video youtubeId="gDW67h8gypM" caption="Demo 2" />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .projects {
+    width: 100%;
+    max-width: none;
+    padding-top: 1.5rem;
+  }
+
+  .intro {
+    margin-bottom: 2.75rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .intro p {
+    margin: 1.35rem 0 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .project {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(47, 93, 86, 0.2);
+  }
+
+  .project-meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .project > p:not(.project-meta) {
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .intro a,
+  .project a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+  }
+
+  .demo-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .demo-slot :global(.video) {
+    margin: 0;
+    width: 100%;
+  }
+
+  .demo-slot :global(.video-frame) {
+    width: 100%;
+  }
+
+  @media (max-width: 800px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

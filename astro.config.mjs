@@ -7,7 +7,8 @@ export default defineConfig({
   site: 'https://isamuthung.com',
   integrations: [mdx()],
   redirects: {
-    '/spatial': '/geospatial',
+    '/spatial': '/projects',
+    '/geospatial': '/projects',
   },
   devToolbar: {
     enabled: false,

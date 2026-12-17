@@ -2,11 +2,11 @@
 title: "Vision"
 ---
 
-## What is my vision for my product?
+## What is my vision for my work?
 
-I want to leverage digital systems to turn messy data into clear and repeatable processes—so people can make sense of the world around them and make better decisions that benefit the collective. That’s the purpose of this product: a geospatial platform that makes data more transparent, accessible, and useful.
+I’m drawn to the questions people ask about the world, and I want to build tools that help answer them. That means tools that pull scattered data together, analyze it clearly, and present it in a way that feels intuitive instead of intimidating. When people can see and understand the data around them, they make better decisions that benefit the collective.
 
-I want this work to remain in the environmental policy space, with a focus on energy and water systems, and on the intersection between infrastructure, state agencies, and geospatial data.
+I want this work to stay grounded in environmental policy, with a focus on energy and water systems and the infrastructure and public agencies behind them.
 
 ## What is my vision for education?
 

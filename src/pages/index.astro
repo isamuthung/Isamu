@@ -4,10 +4,10 @@ import ContactPopup from '../components/ContactPopup.astro';
 
 const visionItems = [
   {
-    question: 'What is my vision for my product?',
+    question: 'What is my vision for my work?',
     answer: [
-      'I want to leverage digital systems to turn messy data into clear and repeatable processes—so people can make sense of the world around them and make better decisions that benefit the collective. That’s the purpose of this product: a geospatial platform that makes data more transparent, accessible, and useful.',
-      'I want this work to remain in the environmental policy space, with a focus on energy and water systems, and on the intersection between infrastructure, state agencies, and geospatial data.',
+      'I’m drawn to the questions people ask about the world, and I want to build tools that help answer them. That means tools that pull scattered data together, analyze it clearly, and present it in a way that feels intuitive instead of intimidating. When people can see and understand the data around them, they make better decisions that benefit the collective.',
+      'I want this work to stay grounded in environmental policy, with a focus on energy and water systems and the infrastructure and public agencies behind them.',
     ],
   },
   {
@@ -28,7 +28,7 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
 
 <BaseLayout
   title="Isamu Thung"
-  description="Geospatial Intelligence Done Differently — Isamu Thung."
+  description="Isamu Thung: curious about the questions people ask about the world, and building tools to answer them."
   hideHeader={true}
   bareShell={true}
 >
@@ -40,31 +40,24 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
 
       <div class="hero-copy" data-hero-copy>
         <h1 class="tagline">
-          <span class="line">Geospatial Intelligence</span>
-          <span class="line accent-line">Done Differently</span>
+          <span class="line">Curious About the World’s Questions</span>
+          <span class="line accent-line">Building Tools to Answer Them</span>
         </h1>
         <p class="intro">
-          I’m building a geospatial platform—like ArcGIS Pro—but with a
-          modern design, intuitive features, and automated workflows. My
-          ambition is to create tools that help people understand the world and
-          data around them and in doing so compel them to make better decisions
-          that benefit the collective. Education shaped how I think; now at the
-          intersection of environmental policy, energy systems, and public
-          service is where I’m putting that into motion.
+          I’m curious about the questions people ask about the world, and I
+          want to build tools that help answer them: tools that synthesize and
+          analyze data better and more intuitively, so people can make sense of
+          what’s around them and make better decisions for the collective.
+          Education shaped how I think. Environmental policy, energy systems,
+          and public service are where I’m putting that into practice.
         </p>
         <div class="actions">
-          <a class="btn primary" href="/geospatial/">Try it Out</a>
+          <a class="btn primary" href="/projects/">See My Work</a>
           <a class="btn" href="/writings/">Read Writings</a>
           <ContactPopup />
         </div>
         <p class="scroll-cue" aria-hidden="true">Scroll</p>
       </div>
-
-      <aside class="photo-slab" data-photo aria-label="Portrait placeholder">
-        <div class="photo-panel">
-          <span>Your photo</span>
-        </div>
-      </aside>
     </section>
 
     <section class="vision" data-vision-section>
@@ -116,18 +109,15 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
 <script>
   const about = document.querySelector('[data-about]');
   const hero = document.querySelector('[data-hero]');
-  const photo = document.querySelector('[data-photo]');
   const copy = document.querySelector('[data-hero-copy]');
   const field = document.querySelector('[data-field]');
 
   requestAnimationFrame(() => {
     field?.classList.add('is-on');
     copy?.classList.add('is-in');
-    photo?.classList.add('is-in');
     // After entrance, disable CSS transitions so scroll resets are instant
     window.setTimeout(() => {
       copy?.classList.add('is-scrollable');
-      photo?.classList.add('is-scrollable');
       field?.classList.add('is-scrollable');
     }, 1200);
   });
@@ -145,10 +135,6 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
       const total = Math.max(hero.offsetHeight, 1);
       const progress = Math.min(1, Math.max(0, -rect.top / total));
       about.style.setProperty('--scroll', String(progress));
-      if (photo instanceof HTMLElement) {
-        photo.style.transform = `translate3d(${progress * 18}%, ${progress * 4}%, 0)`;
-        photo.style.opacity = String(1 - progress * 0.45);
-      }
       if (copy instanceof HTMLElement) {
         copy.style.transform = `translate3d(${progress * -4}%, ${progress * -10}%, 0)`;
         copy.style.opacity = String(1 - progress * 0.8);
@@ -201,7 +187,7 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
     position: relative;
     min-height: 100dvh;
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(10rem, 30vw);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(1.25rem, 4vw, 3.5rem);
     padding: clamp(2rem, 5vh, 4rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2rem, 5vh, 3rem);
@@ -293,6 +279,7 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
 
   .tagline .line {
     display: block;
+    text-wrap: balance;
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
   }
@@ -391,44 +378,6 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
       opacity: 0.9;
       transform: translateY(4px);
     }
-  }
-
-  .photo-slab {
-    position: relative;
-    z-index: 2;
-    height: min(78dvh, 38rem);
-    margin-right: calc(-1 * clamp(1.25rem, 4vw, 3.5rem));
-    opacity: 0;
-    transform: translateX(40px);
-    transition:
-      opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
-      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-    will-change: transform, opacity;
-  }
-
-  .photo-slab.is-in {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .photo-slab.is-scrollable {
-    transition: none;
-  }
-
-  .photo-panel {
-    width: 100%;
-    height: 100%;
-    border-radius: 2rem 0 0 2rem;
-    clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 92%, 0 8%);
-    background:
-      linear-gradient(200deg, rgba(47, 93, 86, 0.3), transparent 55%),
-      linear-gradient(160deg, #c5d4d1 0%, #9bb0ab 45%, #6f8782 100%);
-    display: grid;
-    place-items: center;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .vision {
@@ -541,23 +490,8 @@ const toParagraphs = (answer) => (Array.isArray(answer) ? answer : answer ? [ans
 
   @media (max-width: 800px) {
     .hero {
-      grid-template-columns: 1fr;
       min-height: 100dvh;
       padding-top: 1.25rem;
-    }
-
-    .photo-slab {
-      order: -1;
-      height: 34vw;
-      min-height: 9.5rem;
-      max-height: 14rem;
-      margin-right: calc(-1 * clamp(1.25rem, 4vw, 3.5rem));
-      width: calc(78% + clamp(1.25rem, 4vw, 3.5rem));
-      margin-left: auto;
-    }
-
-    .photo-panel {
-      border-radius: 1.25rem 0 0 1.25rem;
     }
 
     .tagline {
