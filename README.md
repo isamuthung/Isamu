@@ -16,6 +16,7 @@ Preview at **http://localhost:4321**
 - Writings live in `src/content/writings/*.mdx`
 - Vision (About page) lives in `src/content/about/vision.md`
 - Images live in `public/images/`
+- Photos can carry hidden metadata (GPS location, phone model, timestamps). `npm run build` strips it from every image in the deployed site automatically. To clean the originals too, run `npm run images:strip` (or `npm run images:check` to only report).
 
 ## Deploy
 

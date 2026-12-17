@@ -8,11 +8,17 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/strip-image-metadata.mjs dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "images:strip": "node scripts/strip-image-metadata.mjs public",
+    "images:check": "node scripts/strip-image-metadata.mjs --check public"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",
     "astro": "^7.1.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
   }
 }
