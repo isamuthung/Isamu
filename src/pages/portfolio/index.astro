@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Video from '../../components/Video.astro';
 
 type Link = { label: string; href: string };
-type Media = { src: string; alt: string; fit?: 'cover' | 'contain' };
+type Media = { src: string; alt: string; fit?: 'cover' | 'contain' | 'natural'; href?: string };
 type Project = {
   id: string;
   date: string;
@@ -34,8 +34,9 @@ const projects: Project[] = [
     ],
     stack: ['TypeScript', 'PostGIS', 'Docker', 'Render', 'Neon', 'Cursor', 'Claude Code'],
     media: {
-      src: '/images/portfolio/platform-workspace.webp',
-      alt: 'Platform workspace showing Eaton Fire perimeters over Pasadena with a layer stack of simulation outputs',
+      src: '/images/portfolio/platform-parcels.webp',
+      alt: 'Wildfire Parcel Profile published from the platform, shading Pasadena parcels by tree canopy within 100 meters',
+      href: 'https://isamuthung.github.io/Pasadena-Wildfire-Parcel-Profile/',
     },
     videos: [
       { youtubeId: 'YjfwtTcPNsc', caption: 'Platform demo · workspace and analysis' },
@@ -57,7 +58,6 @@ const projects: Project[] = [
         title: 'Fire Spread Scenario plug-in',
         date: 'Nov 2026',
         text: 'Simulates wildfire spread from an ignition point under chosen wind and fuel-moisture scenarios, then reports hourly perimeters and the parcels reached. Tested against the actual 2025 Eaton Fire perimeter.',
-        links: [{ label: 'Eaton Fire test', href: '/images/portfolio/platform-eaton.webp' }],
       },
     ],
   },
@@ -93,14 +93,12 @@ const projects: Project[] = [
     ],
     stack: ['Python', 'PyPSA-USA', 'MGA', 'HiGHS', 'pandas', 'matplotlib'],
     media: {
-      src: '/images/portfolio/ercot-transmission.webp',
-      alt: 'Maps of Texas showing new transmission in the minimum and maximum transmission plans',
-      fit: 'contain',
+      src: '/images/portfolio/ercot-poster.webp',
+      alt: 'Final research poster, Exploring Solutions to Renewable Intermittency in Texas by 2050',
+      fit: 'natural',
+      href: 'https://github.com/samuelBobick/ercot-system-planning',
     },
-    links: [
-      { label: 'Poster', href: '/images/portfolio/ercot-poster.webp' },
-      { label: 'GitHub', href: 'https://github.com/samuelBobick/ercot-system-planning' },
-    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/samuelBobick/ercot-system-planning' }],
   },
   {
     id: 'epic',
@@ -116,7 +114,8 @@ const projects: Project[] = [
     stack: ['Python', 'H3', 'Leaflet', 'ArcGIS', 'CEDEN'],
     media: {
       src: '/images/portfolio/rmp-map.webp',
-      alt: 'Regional Monitoring Programs map showing H3 hexagons for Delta, SF Bay, and Southern California programs',
+      alt: 'Regional Monitoring Programs map showing H3 hexagons for the Delta and San Francisco Bay programs',
+      href: 'https://cawaterboarddatacenter.github.io/rmp-map/',
     },
     links: [
       { label: 'RMP Map', href: 'https://cawaterboarddatacenter.github.io/rmp-map/' },
@@ -134,7 +133,8 @@ const projects: Project[] = [
     stack: ['ArcGIS Pro', 'ArcGIS StoryMaps', 'CalEnviroScreen'],
     media: {
       src: '/images/portfolio/la-storymap.webp',
-      alt: 'Cover of the StoryMap The Energy Landscape in Los Angeles',
+      alt: 'StoryMap map of Los Angeles natural gas plants, sized by capacity, over CalEnviroScreen 4.0 burden',
+      href: 'https://storymaps.arcgis.com/stories/71211613072e46818ff451ed7eadf6b3',
     },
     links: [
       { label: 'StoryMap', href: 'https://storymaps.arcgis.com/stories/71211613072e46818ff451ed7eadf6b3' },
@@ -155,6 +155,7 @@ const projects: Project[] = [
     media: {
       src: '/images/portfolio/transmission-map.webp',
       alt: 'Web map of California transmission lines with very high hazard segments highlighted in orange',
+      href: 'https://isamuthung.github.io/Wildfire-Exposure-of-California-Transmission-Infrastructure/',
     },
     links: [
       { label: 'Live map', href: 'https://isamuthung.github.io/Wildfire-Exposure-of-California-Transmission-Infrastructure/' },
@@ -174,9 +175,9 @@ const projects: Project[] = [
     ],
     stack: ['Python', 'pandas', 'GeoPandas', 'Jupyter'],
     media: {
-      src: '/images/portfolio/caiso-county.webp',
-      alt: 'Choropleth of active interconnection capacity by California county',
-      fit: 'contain',
+      src: '/images/portfolio/caiso-analysis.webp',
+      alt: 'Active interconnection capacity by California county, with charts of withdrawal timing and queue outcomes',
+      href: 'https://github.com/isamuthung/Interconnection-Queue-Intelligence',
     },
     links: [{ label: 'GitHub', href: 'https://github.com/isamuthung/Interconnection-Queue-Intelligence' }],
   },
@@ -226,14 +227,11 @@ const isExternal = (href: string) => href.startsWith('http');
   <main class="portfolio">
     <header class="page-head reveal">
       <p class="eyebrow">Portfolio</p>
-      <h1>Things I’ve built</h1>
+      <h1>Things I’ve Built</h1>
       <p class="lede">
         Geospatial software, energy systems modeling, and spatial analysis, newest first.
         I’m studying Design (AI &amp; Digital UX, intended) at Stanford.
       </p>
-      <nav class="jump" aria-label="Projects">
-        {projects.map((p) => <a href={`#${p.id}`}>{p.title.split(' · ')[0]}</a>)}
-      </nav>
     </header>
 
     <ol class="timeline">
@@ -259,18 +257,23 @@ const isExternal = (href: string) => href.startsWith('http');
                   {p.links && (
                     <div class="links">
                       {p.links.map((l) => (
-                        <a href={l.href} target={isExternal(l.href) || l.href.endsWith('.webp') ? '_blank' : undefined} rel="noreferrer">
+                        <a href={l.href} target={isExternal(l.href) ? '_blank' : undefined} rel="noreferrer">
                           {l.label} <span aria-hidden="true">↗</span>
                         </a>
                       ))}
                     </div>
                   )}
                 </div>
-                {p.media && (
-                  <a class:list={['media', p.media.fit ?? 'cover']} href={p.media.src} target="_blank" rel="noreferrer">
-                    <img src={p.media.src} alt={p.media.alt} loading={i < 2 ? 'eager' : 'lazy'} />
-                  </a>
-                )}
+                {p.media &&
+                  (p.media.href ? (
+                    <a class:list={['media', p.media.fit ?? 'cover', 'linked']} href={p.media.href} target="_blank" rel="noreferrer">
+                      <img src={p.media.src} alt={p.media.alt} loading={i < 2 ? 'eager' : 'lazy'} />
+                    </a>
+                  ) : (
+                    <div class:list={['media', p.media.fit ?? 'cover']}>
+                      <img src={p.media.src} alt={p.media.alt} loading={i < 2 ? 'eager' : 'lazy'} />
+                    </div>
+                  ))}
               </div>
 
               {p.videos && (
@@ -286,9 +289,9 @@ const isExternal = (href: string) => href.startsWith('http');
                     {p.examples.map((ex) => (
                       <div class="example">
                         {ex.media && (
-                          <a class:list={['media', 'small', ex.media.fit ?? 'cover']} href={ex.media.src} target="_blank" rel="noreferrer">
+                          <div class:list={['media', 'small', ex.media.fit ?? 'cover']}>
                             <img src={ex.media.src} alt={ex.media.alt} loading="lazy" />
-                          </a>
+                          </div>
                         )}
                         <p class="date">{ex.date}</p>
                         <h3>{ex.title}</h3>
@@ -314,7 +317,7 @@ const isExternal = (href: string) => href.startsWith('http');
     </ol>
 
     <section class="earlier reveal" aria-labelledby="earlier-title">
-      <h2 id="earlier-title">Leadership &amp; earlier work</h2>
+      <h2 id="earlier-title">Leadership &amp; Earlier Work</h2>
       <ul>
         {
           earlier.map((e) => (
@@ -369,28 +372,6 @@ const isExternal = (href: string) => href.startsWith('http');
     color: var(--text);
   }
 
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .jump a {
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.6);
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .jump a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
 
   /* Timeline: a vertical bar with a dot per project */
   .timeline {
@@ -562,7 +543,15 @@ const isExternal = (href: string) => href.startsWith('http');
     padding: 0.75rem;
   }
 
-  .media:hover img {
+  .media.natural {
+    aspect-ratio: auto;
+  }
+
+  .media.natural img {
+    height: auto;
+  }
+
+  .media.linked:hover img {
     transform: scale(1.03);
   }
 
@@ -636,7 +625,7 @@ const isExternal = (href: string) => href.startsWith('http');
 
   /* Earlier section */
   .earlier {
-    margin-top: 4rem;
+    margin: 4rem calc(1.25rem + 1.5rem) 0;
     padding-top: 2.5rem;
     border-top: 1px solid var(--line);
   }
@@ -726,8 +715,8 @@ const isExternal = (href: string) => href.startsWith('http');
       grid-template-columns: 1fr;
     }
 
-    .jump {
-      display: none;
+    .earlier {
+      margin-inline: 0.5rem;
     }
 
     .earlier li {
