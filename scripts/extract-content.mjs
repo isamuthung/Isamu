@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve('C:/Users/isamu/Isamu');
+const ROOT = path.resolve('C:/Users/isamu/dev/Isamu');
 const OUT_WRITINGS = path.join(ROOT, 'src/content/writings');
 const OUT_ABOUT = path.join(ROOT, 'src/content/about');
 

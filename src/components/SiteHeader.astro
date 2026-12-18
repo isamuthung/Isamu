@@ -8,6 +8,7 @@ interface Props {
 
 const { showAbout = false, showWritings = false, iconRight = false } = Astro.props;
 const showNav = showAbout || showWritings;
+const path = Astro.url.pathname;
 ---
 
 <header class:list={['site-header', { 'icon-right': iconRight }]}>
@@ -22,7 +23,8 @@ const showNav = showAbout || showWritings;
     showNav && (
       <nav class="nav" aria-label="Primary">
         {showAbout && <a href="/">About</a>}
-        {showWritings && <a href="/writings/">Writings</a>}
+        <a href="/portfolio/" aria-current={path.startsWith('/portfolio') ? 'page' : undefined}>Portfolio</a>
+        {showWritings && <a href="/writings/" aria-current={path.startsWith('/writings') ? 'page' : undefined}>Writings</a>}
       </nav>
     )
   }
@@ -94,7 +96,8 @@ const showNav = showAbout || showWritings;
     transition: color 0.25s ease;
   }
 
-  .nav a:hover {
+  .nav a:hover,
+  .nav a[aria-current='page'] {
     color: var(--ink);
   }
 </style>

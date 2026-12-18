@@ -1,0 +1,738 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Video from '../../components/Video.astro';
+
+type Link = { label: string; href: string };
+type Media = { src: string; alt: string; fit?: 'cover' | 'contain' };
+type Project = {
+  id: string;
+  date: string;
+  title: string;
+  context: string;
+  summary: string;
+  points?: string[];
+  stack: string[];
+  links?: Link[];
+  media?: Media;
+  videos?: { youtubeId: string; caption: string }[];
+  examples?: { title: string; date: string; text: string; media?: Media; links?: Link[] }[];
+};
+
+const projects: Project[] = [
+  {
+    id: 'geospatial-platform',
+    date: 'Summer 2026 – Present',
+    title: 'Geospatial Intelligence Platform',
+    context: 'Founder · Conspectu',
+    summary:
+      'A browser-based GIS platform, a modern take on ArcGIS Pro. You define a study area, clip catalog layers to it, analyze on a map board, then ship a finished storymap, report, or hosted map without leaving the workspace.',
+    points: [
+      'Built over 250+ hours and 200,000+ lines of code, with cloud hosting on Render and a PostGIS database on Neon',
+      'Brings map design, attribute tables, charts, sheets, research citations, and storymap publishing into one project',
+      'Extensible through containerized plug-ins for wildfire attributes and fire-spread simulation',
+      'Selected with team Conspectu for Stanford’s ES 213, Innovating for Climate & Sustainability (Winter 2027)',
+    ],
+    stack: ['TypeScript', 'PostGIS', 'Docker', 'Render', 'Neon', 'Cursor', 'Claude Code'],
+    media: {
+      src: '/images/portfolio/platform-workspace.webp',
+      alt: 'Platform workspace showing Eaton Fire perimeters over Pasadena with a layer stack of simulation outputs',
+    },
+    videos: [
+      { youtubeId: 'YjfwtTcPNsc', caption: 'Platform demo · workspace and analysis' },
+      { youtubeId: 'gDW67h8gypM', caption: 'Platform demo · design and export' },
+    ],
+    examples: [
+      {
+        title: 'Parcel-Level Wildfire Risk · Big Earth Hackathon',
+        date: 'Dec 2026',
+        text: 'Built on the platform for the Big Earth Hackathon Project Expo: a prototype that breaks down parcel-level wildfire risk and prioritizes mitigation, combining CAL FIRE FRAP and FHSZ, SILVIS WUI, vegetation, county parcels, and Microsoft Building Footprints. Presented as a 3′ × 4′ research poster.',
+      },
+      {
+        title: 'Pasadena Wildfire Parcel Profile',
+        date: 'Dec 2026',
+        text: 'A published results site from the Wildfire Parcel Profile plug-in: seven measured wildfire conditions for all 40,182 parcels in Pasadena, with printable reports and CSV export.',
+        links: [{ label: 'Live site', href: 'https://isamuthung.github.io/Pasadena-Wildfire-Parcel-Profile/' }],
+      },
+      {
+        title: 'Fire Spread Scenario plug-in',
+        date: 'Nov 2026',
+        text: 'Simulates wildfire spread from an ignition point under chosen wind and fuel-moisture scenarios, then reports hourly perimeters and the parcels reached. Tested against the actual 2025 Eaton Fire perimeter.',
+        links: [{ label: 'Eaton Fire test', href: '/images/portfolio/platform-eaton.webp' }],
+      },
+    ],
+  },
+  {
+    id: 'geoclaude',
+    date: 'Dec 2026',
+    title: 'GeoClaude',
+    context: 'Independent project · Claude MCP server',
+    summary:
+      'A local-first research engine that Claude drives through MCP. Bring your own geospatial layers, documents, and tables, ask a specific question, and get back an answer where every number is computed, every claim is cited, and every map or report can be reproduced.',
+    points: [
+      'MCP server exposing ingest, query, analysis, mapping, and publishing tools to Claude Desktop',
+      'Local intake app for uploading and cataloging data, with provenance, licenses, and integrity checks',
+      'Approved analysis specs run as sandboxed scripts in Docker, and each result records its inputs, code, and evidence',
+    ],
+    stack: ['Python', 'MCP', 'Claude', 'Docker', 'GeoParquet', 'GeoPandas'],
+    media: {
+      src: '/images/portfolio/geoclaude-catalog.webp',
+      alt: 'GeoClaude intake app catalog listing vector, raster, and table items with verification status',
+    },
+  },
+  {
+    id: 'ercot',
+    date: 'Fall 2026',
+    title: 'Renewable Intermittency in Texas by 2050',
+    context: 'ENERGY 276 · Team of four',
+    summary:
+      'Planning models usually report one least-cost plan, but many plans cost almost the same. We modeled ERCOT’s 2050 grid with PyPSA-USA and Modeling to Generate Alternatives to map every portfolio within 5% of least cost, and to see how transmission, batteries, and clean firm power trade off.',
+    points: [
+      'Every near-optimal plan adds at least 38 GW of new wind; batteries, solar, and transmission are optional',
+      'No transmission corridor must expand within 5% of least cost in the 8-zone model',
+      'Ran 60 combined MGA directions plus sensitivity sweeps on costs, tax credits, and slack',
+    ],
+    stack: ['Python', 'PyPSA-USA', 'MGA', 'HiGHS', 'pandas', 'matplotlib'],
+    media: {
+      src: '/images/portfolio/ercot-transmission.webp',
+      alt: 'Maps of Texas showing new transmission in the minimum and maximum transmission plans',
+      fit: 'contain',
+    },
+    links: [
+      { label: 'Poster', href: '/images/portfolio/ercot-poster.webp' },
+      { label: 'GitHub', href: 'https://github.com/samuelBobick/ercot-system-planning' },
+    ],
+  },
+  {
+    id: 'epic',
+    date: 'Summer 2026',
+    title: 'EPIC Fellowship · California State Water Board',
+    context: 'Environmental Policy Intern · Office of Information Management & Analysis',
+    summary:
+      'Ten weeks building spatial tools for the State Water Board: a statewide footprint map of regional water quality monitoring programs, and an analysis of which wastewater treatment plants could turn wasted biogas into power.',
+    points: [
+      'Ingested and cleaned CEDEN station data and rolled six programs onto a common H3 hex grid',
+      'Built an automated spatial analysis and storymap ranking facilities for combined heat and power upgrades',
+    ],
+    stack: ['Python', 'H3', 'Leaflet', 'ArcGIS', 'CEDEN'],
+    media: {
+      src: '/images/portfolio/rmp-map.webp',
+      alt: 'Regional Monitoring Programs map showing H3 hexagons for Delta, SF Bay, and Southern California programs',
+    },
+    links: [
+      { label: 'RMP Map', href: 'https://cawaterboarddatacenter.github.io/rmp-map/' },
+      { label: 'CHP Storymap', href: 'https://isamuthung.github.io/wasteater-energy-nexus/' },
+      { label: 'Reflection', href: '/writings/epic/' },
+    ],
+  },
+  {
+    id: 'la-energy',
+    date: 'Spring 2026',
+    title: 'The Energy Landscape in Los Angeles',
+    context: 'CEE 176M · with the Sierra Club',
+    summary:
+      'An ArcGIS StoryMap mapping Los Angeles County’s 27 active natural gas plants (about 12,500 MW of capacity) against CalEnviroScreen 4.0 cumulative burden, plant ownership and regulatory jurisdiction, renewable siting, and Public Safety Power Shutoff data.',
+    stack: ['ArcGIS Pro', 'ArcGIS StoryMaps', 'CalEnviroScreen'],
+    media: {
+      src: '/images/portfolio/la-storymap.webp',
+      alt: 'Cover of the StoryMap The Energy Landscape in Los Angeles',
+    },
+    links: [
+      { label: 'StoryMap', href: 'https://storymaps.arcgis.com/stories/71211613072e46818ff451ed7eadf6b3' },
+    ],
+  },
+  {
+    id: 'transmission',
+    date: 'Jan 2026',
+    title: 'Wildfire Exposure of California Transmission',
+    context: 'Independent project',
+    summary:
+      'A screening-level analysis of how much of California’s ≥115 kV transmission network overlaps CAL FIRE hazard zones and historical fire perimeters. It is framed as spatial overlap, not risk or failure prediction.',
+    points: [
+      'Database-centered PostGIS workflow measuring kilometers of overlap by hazard class',
+      'Interactive web map highlighting corridors with repeated exposure',
+    ],
+    stack: ['PostGIS', 'SQL', 'Python', 'MapLibre'],
+    media: {
+      src: '/images/portfolio/transmission-map.webp',
+      alt: 'Web map of California transmission lines with very high hazard segments highlighted in orange',
+    },
+    links: [
+      { label: 'Live map', href: 'https://isamuthung.github.io/Wildfire-Exposure-of-California-Transmission-Infrastructure/' },
+      { label: 'GitHub', href: 'https://github.com/isamuthung/Wildfire-Exposure-of-California-Transmission-Infrastructure' },
+    ],
+  },
+  {
+    id: 'caiso',
+    date: 'Jan 2026',
+    title: 'CAISO Interconnection Queue Intelligence',
+    context: 'Independent project',
+    summary:
+      'A reproducible analytics workflow on CAISO’s public interconnection queue, which arrives as fragmented Excel snapshots. It traces where proposed capacity concentrates and which projects tend to survive or withdraw.',
+    points: [
+      'MW-weighted, spatial, and survivability analyses across the public queue and recent clusters',
+      'Documents data limits explicitly rather than over-reading them',
+    ],
+    stack: ['Python', 'pandas', 'GeoPandas', 'Jupyter'],
+    media: {
+      src: '/images/portfolio/caiso-county.webp',
+      alt: 'Choropleth of active interconnection capacity by California county',
+      fit: 'contain',
+    },
+    links: [{ label: 'GitHub', href: 'https://github.com/isamuthung/Interconnection-Queue-Intelligence' }],
+  },
+];
+
+const earlier = [
+  {
+    date: 'Summer 2026',
+    title: 'Stanford Energy Leadership Academy',
+    text: 'Adaptive leadership workshop, plus lectures on energy policy, equitable rate design, and grid resilience.',
+  },
+  {
+    date: '2022 – 2025',
+    title: 'Center for Systems Awareness · Youth Leadership Team',
+    text: 'Facilitated dialogue-based workshops for educators and youth leaders, including at the MIT Systems Awareness Lab conference (Jan 2025). Certified Compassionate Systems Master Practitioner (2023).',
+    href: '/writings/compassionatesystems/',
+  },
+  {
+    date: 'Jan 2025',
+    title: 'Deeper Learning Japan · Conference Co-Organizer',
+    text: 'Co-organized a two-day education conference in Japan; ran event technology and bilingual facilitation.',
+    href: '/writings/deeperlearning/',
+  },
+  {
+    date: 'Summers 2024 – 2025',
+    title: 'Hakuba International School · Environmental Education',
+    text: 'Interned, then co-designed the summer program, leading environmental science and systems-thinking workshops.',
+    href: '/writings/hakuba/',
+  },
+  {
+    date: 'Spring 2024',
+    title: 'Summit Prep · Systems & Data Intern',
+    text: 'Surveyed students to find support gaps, presented findings to leadership, and automated workflows with Apps Script.',
+    href: '/writings/summitprep/',
+  },
+];
+
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<BaseLayout
+  title="Portfolio"
+  description="Projects by Isamu Thung: geospatial software, energy systems modeling, and spatial analysis."
+  showAbout={true}
+  showWritings={true}
+>
+  <main class="portfolio">
+    <header class="page-head reveal">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Things I’ve built</h1>
+      <p class="lede">
+        Geospatial software, energy systems modeling, and spatial analysis, newest first.
+        I’m studying Design (AI &amp; Digital UX, intended) at Stanford.
+      </p>
+      <nav class="jump" aria-label="Projects">
+        {projects.map((p) => <a href={`#${p.id}`}>{p.title.split(' · ')[0]}</a>)}
+      </nav>
+    </header>
+
+    <ol class="timeline">
+      {
+        projects.map((p, i) => (
+          <li class:list={['entry', { featured: i === 0 }]} id={p.id}>
+            <span class="dot" aria-hidden="true" />
+            <article class="card reveal">
+              <div class="card-grid">
+                <div class="card-text">
+                  <p class="date">{p.date}</p>
+                  <h2>{p.title}</h2>
+                  <p class="context">{p.context}</p>
+                  <p class="summary">{p.summary}</p>
+                  {p.points && (
+                    <ul class="points">
+                      {p.points.map((pt) => <li>{pt}</li>)}
+                    </ul>
+                  )}
+                  <ul class="stack" aria-label="Tools">
+                    {p.stack.map((s) => <li>{s}</li>)}
+                  </ul>
+                  {p.links && (
+                    <div class="links">
+                      {p.links.map((l) => (
+                        <a href={l.href} target={isExternal(l.href) || l.href.endsWith('.webp') ? '_blank' : undefined} rel="noreferrer">
+                          {l.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                {p.media && (
+                  <a class:list={['media', p.media.fit ?? 'cover']} href={p.media.src} target="_blank" rel="noreferrer">
+                    <img src={p.media.src} alt={p.media.alt} loading={i < 2 ? 'eager' : 'lazy'} />
+                  </a>
+                )}
+              </div>
+
+              {p.videos && (
+                <div class="videos">
+                  {p.videos.map((v) => <Video youtubeId={v.youtubeId} caption={v.caption} />)}
+                </div>
+              )}
+
+              {p.examples && (
+                <div class="examples">
+                  <p class="sub">Built on the platform</p>
+                  <div class="example-grid">
+                    {p.examples.map((ex) => (
+                      <div class="example">
+                        {ex.media && (
+                          <a class:list={['media', 'small', ex.media.fit ?? 'cover']} href={ex.media.src} target="_blank" rel="noreferrer">
+                            <img src={ex.media.src} alt={ex.media.alt} loading="lazy" />
+                          </a>
+                        )}
+                        <p class="date">{ex.date}</p>
+                        <h3>{ex.title}</h3>
+                        <p>{ex.text}</p>
+                        {ex.links && (
+                          <div class="links">
+                            {ex.links.map((l) => (
+                              <a href={l.href} target="_blank" rel="noreferrer">
+                                {l.label} <span aria-hidden="true">↗</span>
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="earlier reveal" aria-labelledby="earlier-title">
+      <h2 id="earlier-title">Leadership &amp; earlier work</h2>
+      <ul>
+        {
+          earlier.map((e) => (
+            <li>
+              <span class="date">{e.date}</span>
+              <div>
+                <h3>
+                  {e.href ? <a href={e.href}>{e.title}</a> : e.title}
+                </h3>
+                <p>{e.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="honor">Harvard Book Prize, 2024</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .portfolio {
+    padding-bottom: 3rem;
+  }
+
+  .page-head {
+    max-width: 46rem;
+    margin-bottom: 3rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+    color: var(--text);
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .jump a {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.6);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .jump a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Timeline: a vertical bar with a dot per project */
+  .timeline {
+    --rail: 1.25rem;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 calc(var(--rail) + 1.5rem);
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: var(--rail);
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--accent) 0%, rgba(47, 93, 86, 0.35) 70%, transparent 100%);
+  }
+
+  .entry {
+    position: relative;
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .dot {
+    position: absolute;
+    top: 1.85rem;
+    left: calc(-1 * (1.5rem));
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .entry.featured .dot {
+    width: 1.05rem;
+    height: 1.05rem;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px var(--accent-glow);
+  }
+
+  .card {
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 1px 2px rgba(20, 20, 20, 0.03), 0 12px 32px -18px rgba(20, 20, 20, 0.12);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: start;
+  }
+
+  .date {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .context {
+    margin: 0.4rem 0 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .summary {
+    margin: 1rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .points {
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .points li {
+    margin-bottom: 0.3rem;
+  }
+
+  .points li::marker {
+    color: var(--accent);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0;
+  }
+
+  .stack li {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.74rem;
+    font-weight: 400;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin-top: 1.1rem;
+  }
+
+  .links a {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(47, 93, 86, 0.3);
+    transition: border-color 0.2s ease;
+  }
+
+  .links a:hover {
+    border-color: var(--accent);
+  }
+
+  .media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .media.cover img {
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .media.contain img {
+    object-fit: contain;
+    padding: 0.75rem;
+  }
+
+  .media:hover img {
+    transform: scale(1.03);
+  }
+
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .videos :global(.video) {
+    margin: 0;
+  }
+
+  .videos :global(figcaption) {
+    font-size: 0.8rem;
+  }
+
+  .examples {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .sub {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .example {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.15rem 1.2rem;
+    border-radius: 10px;
+    background: linear-gradient(160deg, var(--accent-soft), rgba(223, 236, 235, 0.35));
+    border: 1px solid rgba(47, 93, 86, 0.12);
+  }
+
+  .example .links {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .example .media.small {
+    margin-bottom: 0.85rem;
+  }
+
+  .example h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .example p:not(.date) {
+    margin: 0.5rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* Earlier section */
+  .earlier {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .earlier h2 {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .earlier ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .earlier li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .earlier li .date {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+  }
+
+  .earlier h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .earlier h3 a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .earlier h3 a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .earlier li p {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .honor {
+    margin: 1.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card-grid .media {
+      order: -1;
+    }
+
+    .example-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .timeline {
+      --rail: 0.4rem;
+      padding-left: 1.5rem;
+    }
+
+    .dot {
+      left: -1.1rem;
+      top: 1.5rem;
+    }
+
+    .videos {
+      grid-template-columns: 1fr;
+    }
+
+    .jump {
+      display: none;
+    }
+
+    .earlier li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# separate research checkout (its own git repo)
+ercot-system-planning/
+ENERGY 176/
